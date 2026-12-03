@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+# scan outputs may contain internal inventory data
+cnsa2scan_*.csv
+cnsa2scan_*.txt
+cnsa2scan_*.json

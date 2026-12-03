@@ -1,0 +1,6 @@
+# one target per line - IP, host name, URL, host:port, CIDR or range
+example.com
+https://intranet.example.local:8443
+10.0.0.0/28
+192.168.1.10-20
+git.example.local:22

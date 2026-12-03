@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cnsa2-pqc-scanner"
+dynamic = ["version"]
+description = "Post-quantum cryptography (PQC) inventory scanner for NSA CNSA 2.0: TLS, SSH, IPsec/IKE, SMB, DNSSEC, OIDC, certificates, keys, code signing, trust stores - CBOM and mitigation plan export."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["post-quantum", "pqc", "cnsa-2.0", "cnsa", "nsa", "ml-kem", "ml-dsa", "kyber", "x25519mlkem768",
+            "crypto-inventory", "cryptographic-inventory", "tls-scanner", "ssh-audit", "quantum-readiness",
+            "harvest-now-decrypt-later", "cbom", "cyclonedx", "ipsec", "ikev2", "code-signing", "dnssec",
+            "pqc-migration", "security"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Environment :: Console",
+  "Topic :: Security :: Cryptography",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Information Technology",
+]
+dependencies = [
+  "cryptography>=3.4",
+  "colorama>=0.4.6; platform_system == 'Windows'",
+]
+
+[project.scripts]
+cnsa2scan = "cnsa2scan.cli:main"
+
+[tool.setuptools]
+packages = ["cnsa2scan"]
+
+[tool.setuptools.dynamic]
+version = { attr = "cnsa2scan.__version__" }
